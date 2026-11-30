@@ -38,10 +38,10 @@ Los cuadernos 10 a 13 son independientes y contienen datos simulados. Para una c
 
 ## Módulo final · Visualización y valor
 
-- [14 · Día 1: Visualizar siniestros](notebooks/14_visualizacion_siniestros.ipynb). Seaborn, mapa geográfico con Folium y ejercicio final.
-- [15 · Día 2: Panel con subplots](notebooks/15_panel_siniestros.ipynb). Combina el indicador y tres gráficos. Exporta la tabla común para los cuadernos 16 y 17.
-- [16 · Día 2: Plotly, Streamlit y Dash](notebooks/16_panel_streamlit_y_dash.ipynb). Tres formas de mostrar el mismo panel sobre el CSV exportado.
-- [17 · Día 3: Power BI y valor](notebooks/17_power_bi_y_valor.ipynb). Reconstruye el panel en BI y defiende una decisión. Incluye una ruta equivalente en Looker Studio.
+- [14 | Visualizar siniestros](notebooks/14_visualizacion_siniestros.ipynb). Seaborn, mapa geográfico con Folium y ejercicio final.
+- [15 | Panel con subplots](notebooks/15_panel_siniestros.ipynb). Combina el indicador y tres gráficos. Exporta la tabla común para los cuadernos 16 y 17.
+- [16 | Plotly, Streamlit y Dash](notebooks/16_panel_streamlit_y_dash.ipynb). Tres formas de mostrar el mismo panel sobre el CSV exportado.
+- [17 | Power BI y valor](notebooks/17_power_bi_y_valor.ipynb). Reconstruye el panel en BI y defiende una decisión. Incluye una ruta equivalente en Looker Studio.
 
 ## Soluciones
 
@@ -49,13 +49,3 @@ Consulta las soluciones después de intentar los ejercicios.
 
 - [Solución del ejercicio de RDD](notebooks/02_rdd_solution.ipynb). Implementación para comparar después de resolver el ejercicio.
 - [Soluciones de DataFrames](notebooks/04_df_solution.ipynb). Resoluciones de las actividades y una nota sobre la actividad 12.
-
-## Datos
-
-- El paso `03` usa el [CSV de accidentes de Barcelona](data/2023_accidents_causa_conductor_gu_bcn_.csv), incluido en el repositorio.
-- El ejercicio de DataFrames `04` y su solución usan el [CSV de nacimientos de Barcelona de 2024](data/2024_pad_nai_mdbas.csv), incluido en el repositorio.
-- El paso `08` usa [empleados_curso.csv](data/empleados_curso.csv) y [ciudades_contexto.csv](data/ciudades_contexto.csv).
-- El cuaderno de visualización usa `personas_ext_26_02.csv`.
-- Los cuadernos 10, 11 y 13 generan la misma encuesta simulada. El 12 incluye sus propios titulares ficticios.
-
-Para los CSV que no están incluidos, coloca el archivo correspondiente en el directorio de trabajo del kernel o ajusta la ruta de la celda.
