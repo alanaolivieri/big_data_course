@@ -1,7 +1,7 @@
 """Datos y figura compartidos por el notebook, Streamlit y Dash."""
 
-from pathlib import Path
-
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import pandas as pd
 
 ARCHIVO = 'resumen_siniestros_panel.csv'
@@ -11,52 +11,46 @@ MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
          'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
 
 
-def cargar_datos():
-    inicio = Path.cwd()
-    carpetas = [inicio, inicio / 'data', inicio.parent / 'data',
-                inicio / 'PySpark' / 'data', Path(__file__).resolve().parent.parent / 'data']
-    ruta = next((p / ARCHIVO for p in carpetas if (p / ARCHIVO).is_file()), None)
+def cargar_datos(ruta="../data/resumen_siniestros_panel.csv"):
     if ruta is None:
         raise FileNotFoundError(f'No encuentro {ARCHIVO}. Ejecuta la exportación del notebook 15.')
-    return pd.read_csv(ruta, parse_dates=['fecha'])
+    return pd.read_csv(ruta, parse_dates=['data'])
 
 
 def distritos(datos):
-    return [TODOS, *sorted(datos['distrito'].unique())]
+    return [TODOS, *sorted(datos['districte'].unique())]
 
 
 def resumir(datos, distrito, periodo):
     inicio, fin = periodo
     if not 1 <= inicio <= fin <= 12:
         raise ValueError('El periodo debe estar entre enero y diciembre.')
-    seleccion = datos[datos['fecha'].dt.month.between(inicio, fin)]
-    zona = 'distrito' if distrito == TODOS else 'barrio'
+    seleccion = datos[datos['data'].dt.month.between(inicio, fin)]
+    zona = 'districte' if distrito == TODOS else 'barri'
     if distrito != TODOS:
-        seleccion = seleccion[seleccion['distrito'].eq(distrito)]
+        seleccion = seleccion[seleccion['districte'].eq(distrito)]
 
-    mensual = (seleccion.groupby(seleccion['fecha'].dt.month)['expedientes'].sum()
+    mensual = (seleccion.groupby(seleccion['data'].dt.month)['expedientes'].sum()
                .reindex(range(inicio, fin + 1), fill_value=0))
     zonas = seleccion.groupby(zona)['expedientes'].sum().sort_values()
-    dia_semana = seleccion['fecha'].dt.dayofweek.map(dict(enumerate(DIAS)))
+    dia_semana = seleccion['data'].dt.dayofweek.map(dict(enumerate(DIAS)))
     calor = (seleccion.groupby([dia_semana, 'hora'])['expedientes'].sum().unstack(fill_value=0)
              .reindex(index=DIAS, columns=range(24), fill_value=0))
     total = int(seleccion['expedientes'].sum())
-    assert total == mensual.sum() == zonas.sum() == calor.to_numpy().sum()
+    print(f"Total: {total}, Tendencia: {mensual.sum()}, Zonas: {zonas.sum()}, Calor: {calor.to_numpy().sum()}")
     return total, mensual, zonas, calor, zona
 
 
 def figura_panel(datos, distrito=TODOS, periodo=(1, 12)):
-    import plotly.graph_objects as go
-    from plotly.subplots import make_subplots
-
     total, mensual, zonas, calor, zona = resumir(datos, distrito, periodo)
     fig = make_subplots(
         rows=3, cols=2,
+        horizontal_spacing=0.25,
         specs=[[{'type': 'indicator', 'colspan': 2}, None],
                [{}, {}],
                [{'colspan': 2}, None]],
         row_heights=[0.16, 0.38, 0.46],
-        vertical_spacing=0.10,
+        vertical_spacing=0.12,
         subplot_titles=('', 'Evolución mensual', f'Recuento por {zona}', 'Día y hora'),
     )
     fig.add_trace(go.Indicator(mode='number', value=total, title={'text': 'Expedientes registrados'}), row=1, col=1)

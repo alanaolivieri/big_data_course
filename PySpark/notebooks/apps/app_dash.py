@@ -1,8 +1,10 @@
 """Ejecutar con python apps/app_dash.py desde PySpark."""
 
 from dash import Dash, Input, Output, dcc, html
-
-from panel_siniestros import MESES, TODOS, cargar_datos, distritos, figura_panel
+try:
+    from panel_siniestros import MESES, TODOS, cargar_datos, distritos, figura_panel
+except:
+    from apps.panel_siniestros import MESES, TODOS, cargar_datos, distritos, figura_panel
 
 
 def crear_app(datos):
