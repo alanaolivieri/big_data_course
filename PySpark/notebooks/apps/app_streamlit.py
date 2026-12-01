@@ -15,7 +15,8 @@ from apps.panel_siniestros import cargar_datos, distritos, figura_panel
 st.set_page_config(page_title='Panel de siniestros', layout='wide')
 st.title('Siniestros de tráfico en Barcelona')
 
-datos = cargar_datos()
+# datos = cargar_datos() # solo para local
+datos = cargar_datos(BASE_DIR / "data" / "resumen_siniestros_panel.csv")  # solo para Streamlit Cloud
 
 distrito = st.sidebar.selectbox('Distrito', distritos(datos))
 periodo = st.sidebar.slider('Mes inicial y final', 1, 12, (1, 12))
