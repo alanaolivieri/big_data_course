@@ -8,7 +8,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
-# Hasta aquí, si se usa solo local estas 4 líneas las comentamos
+DATA_DIR = BASE_DIR.parent / "data"
+# Hasta aquí, si se usa solo local estas 5 líneas las comentamos
 
 from apps.panel_siniestros import cargar_datos, distritos, figura_panel
 
@@ -16,7 +17,7 @@ st.set_page_config(page_title='Panel de siniestros', layout='wide')
 st.title('Siniestros de tráfico en Barcelona')
 
 # datos = cargar_datos() # solo para local
-datos = cargar_datos(BASE_DIR / "data" / "resumen_siniestros_panel.csv")  # solo para Streamlit Cloud
+datos = cargar_datos(DATA_DIR / "resumen_siniestros_panel.csv")  # solo para Streamlit Cloud
 
 distrito = st.sidebar.selectbox('Distrito', distritos(datos))
 periodo = st.sidebar.slider('Mes inicial y final', 1, 12, (1, 12))
